@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.imoonday.tradeenchantmentdisplay.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "ClientPacketListenerMixin",
+    "LocalPlayerMixin",
+    "MerchantScreenMixin",
+    "MinecraftServerAccessor",
+    "MultiPlayerGameModeMixin",
+    "VillagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

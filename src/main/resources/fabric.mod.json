@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "tradeenchantmentdisplay",
+  "version": "${version}",
+  "name": "Trade Enchantment Display",
+  "description": "Shows the enchantment name of a librarian's traded book directly in the trade screen (no hover needed). Max-level books are tinted by how good the emerald price is: blue (best) / green / yellow / red (worst); lower-level books stay white. Unofficial Minecraft 26.2 port of iMoonDay's Trade Enchantment Display.",
+  "authors": [
+    "iMoonDay"
+  ],
+  "contributors": [
+    "xertyjmn (Minecraft 26.2 port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/xertyy/trade-enchantment-display",
+    "issues": "https://github.com/xertyy/trade-enchantment-display/issues",
+    "sources": "https://github.com/xertyy/trade-enchantment-display"
+  },
+  "license": "MIT",
+  "icon": "assets/tradeenchantmentdisplay/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.imoonday.tradeenchantmentdisplay.fabric.TradeEnchantmentDisplayFabric"
+    ],
+    "modmenu": [
+      "com.imoonday.tradeenchantmentdisplay.fabric.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "tradeenchantmentdisplay.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

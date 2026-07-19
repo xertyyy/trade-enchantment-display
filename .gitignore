@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Fabric Loom
+.fabric/
+run/
+remappedSrc/
+
+# Local third-party jars (not redistributed)
+libs/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+eclipse/
+
+# OS
+.DS_Store
+Thumbs.db
