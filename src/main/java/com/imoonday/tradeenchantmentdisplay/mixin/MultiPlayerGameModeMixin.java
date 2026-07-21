@@ -1,7 +1,6 @@
 package com.imoonday.tradeenchantmentdisplay.mixin;
 
 import com.imoonday.tradeenchantmentdisplay.TradeEnchantmentDisplay;
-import com.imoonday.tradeenchantmentdisplay.util.MerchantOfferInfo;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -26,15 +25,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MultiPlayerGameModeMixin {
 
     // 26.2: interact(Player, Entity, EntityHitResult, InteractionHand) -> InteractionResult
+    // This is only invoked for a genuine player-initiated interaction (the mod's own background
+    // offer prefetch sends its ServerboundInteractPacket directly via the connection, bypassing
+    // this method entirely). So any real click here should mark the trade as player-initiated,
+    // regardless of whether the prefetch cache already has offers for this villager - otherwise
+    // the very first click (before the background prefetch round-trip completes) gets its
+    // handleOpenScreen/handleMerchantOffers cancelled by the other mixins, and the player has to
+    // click again once the cache is warm.
     @Inject(method = "interact", at = @At("HEAD"))
     private void interact(Player player, Entity target, EntityHitResult hitResult, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         if (target instanceof Merchant) {
-            MerchantOfferInfo info = MerchantOfferInfo.getInstance();
-            info.getId().ifPresent(id -> {
-                if (target.getId() == id && !info.getOffers().isEmpty()) {
-                    TradeEnchantmentDisplay.setTrading(true);
-                }
-            });
+            TradeEnchantmentDisplay.setTrading(true);
         }
     }
 }
