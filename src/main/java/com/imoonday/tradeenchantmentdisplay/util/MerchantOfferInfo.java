@@ -111,7 +111,10 @@ public class MerchantOfferInfo {
     }
 
     public static boolean isSameMerchantOffer(MerchantOffer oldOffer, MerchantOffer newOffer) {
-        return ItemStack.isSameItemSameComponents(oldOffer.getBaseCostA(), newOffer.getBaseCostA()) && ItemStack.isSameItemSameComponents(oldOffer.getCostB(), newOffer.getCostB()) && ItemStack.isSameItemSameComponents(oldOffer.getResult(), newOffer.getResult());
+        // Compare the demand-adjusted costs (getCostA()/getCostB()), not just the base item
+        // identity - otherwise a price change on an already-cached trade (e.g. demand went up
+        // after a purchase) wouldn't be detected, and the cached/displayed price would go stale.
+        return ItemStack.matches(oldOffer.getCostA(), newOffer.getCostA()) && ItemStack.matches(oldOffer.getCostB(), newOffer.getCostB()) && ItemStack.isSameItemSameComponents(oldOffer.getResult(), newOffer.getResult());
     }
 
     public static MerchantOffer copyOffer(MerchantOffer offer) {

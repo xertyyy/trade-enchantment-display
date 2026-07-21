@@ -33,10 +33,10 @@ public class EnchantmentRenderer {
     public static final String INDEX = "$index";
     public static final String SIZE = "$size";
     public static final String TOTAL = "$total";
-    private static ModConfig config;
 
     public static void renderInScreen(GuiGraphicsExtractor gg, Font font, ItemStack stack, int price, int leftX, int topY, int drawTick) {
-        if (!initializeConfigAndCheck()) return;
+        ModConfig config = ModConfig.get();
+        if (config == null) return;
         ModConfig.Screen settings = config.screen;
         if (!settings.enabled) return;
         if (shouldPass(stack, settings.onlyEnchantedBooks)) return;
@@ -46,7 +46,7 @@ public class EnchantmentRenderer {
             settings.duration = 0;
             ModConfig.save();
         }
-        Component text = generateText(entries, price, drawTick);
+        Component text = generateText(settings, entries, price, drawTick);
         Matrix3x2fStack pose = gg.pose();
         pose.pushMatrix();
         float scale = settings.fontScale / 100.0f;
@@ -80,9 +80,8 @@ public class EnchantmentRenderer {
         return (color & 0xFF000000) == 0 ? 0xFF000000 | color : color;
     }
 
-    private static Component generateText(List<Object2IntMap.Entry<Holder<Enchantment>>> entries, int price, int drawTick) {
+    private static Component generateText(ModConfig.Screen settings, List<Object2IntMap.Entry<Holder<Enchantment>>> entries, int price, int drawTick) {
         int size = entries.size();
-        ModConfig.Screen settings = config.screen;
         int index = settings.duration == 0 ? 0 : drawTick / settings.duration % size;
         Holder<Enchantment> holder = entries.get(index).getKey();
         Enchantment enchantment = holder.value();
@@ -118,12 +117,5 @@ public class EnchantmentRenderer {
 
     public static boolean shouldPass(ItemStack stack, boolean onlyEnchantedBooks) {
         return !stack.is(Items.ENCHANTED_BOOK) && (onlyEnchantedBooks || !stack.isEnchanted());
-    }
-
-    private static boolean initializeConfigAndCheck() {
-        if (config == null) {
-            config = ModConfig.get();
-        }
-        return config != null;
     }
 }
